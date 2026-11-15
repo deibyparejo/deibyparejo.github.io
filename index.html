@@ -195,6 +195,36 @@
       .svc .fineprint { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
       @media (max-width: 900px) { .services { grid-template-columns: 1fr; } }
 
+      /* Pricing */
+      .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .price-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 860px; }
+      .price-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px 28px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative;
+      }
+      .price-card.rec { border: 2px solid var(--gold); }
+      .price-badge {
+        position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+        background: var(--gold); color: #141a22; font-weight: 800; font-size: 11px; letter-spacing: .06em;
+        padding: 5px 14px; border-radius: 20px; white-space: nowrap;
+      }
+      .price-card h3 { font-size: 21px; font-weight: 700; }
+      .price-tag { color: var(--muted); font-size: 15px; margin: 6px 0 16px; }
+      .price-amount { font-family: "Sora", sans-serif; font-size: 40px; font-weight: 800; color: var(--navy); line-height: 1; }
+      .price-amount span { font-size: 16px; font-weight: 600; color: var(--muted); }
+      .price-setup { color: var(--muted); font-size: 14.5px; margin: 8px 0 18px; }
+      .price-card ul { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 9px; }
+      .price-card ul li { display: flex; gap: 9px; font-size: 15px; align-items: flex-start; }
+      .price-card ul li .check { margin-top: 3px; }
+      .price-card .btn { margin-top: auto; justify-content: center; }
+      .price-sub { font-family: "Sora", sans-serif; font-size: 22px; font-weight: 700; margin: 44px 0 20px; }
+      .price-fund { margin-top: 22px; background: var(--navy); color: var(--on-navy); border-radius: var(--radius); padding: 30px 28px; text-align: center; }
+      .price-fund h3 { color: var(--gold-soft); font-size: 22px; margin-bottom: 6px; }
+      .price-fund .price-amount { color: var(--on-navy); }
+      .price-fund p { color: var(--on-navy-muted); max-width: 660px; margin: 12px auto 0; font-size: 15px; }
+      .price-note { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+      @media (max-width: 900px) { .price-grid, .price-grid.two { grid-template-columns: 1fr; } }
+
       /* Trust band */
       .trustband { background: var(--navy); color: var(--on-navy); }
       .trustband .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; padding-top: 54px; padding-bottom: 54px; }
@@ -348,6 +378,7 @@
         </a>
         <nav aria-label="Principal">
           <a class="navlink" href="#servicios" data-i18n="nav_services">Servicios</a>
+          <a class="navlink" href="#precios" data-i18n="nav_pricing">Precios</a>
           <a class="navlink" href="#proceso" data-i18n="nav_process">Cómo trabajamos</a>
           <a class="navlink" href="#nosotros" data-i18n="nav_about">Nosotros</a>
           <a class="navlink" href="#faq" data-i18n="nav_faq">Preguntas frecuentes</a>
@@ -493,6 +524,101 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ======================= PRICING ======================= -->
+    <section class="block alt" id="precios">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="sec-kicker" data-i18n="prc_kicker">Precios</p>
+          <h2 data-i18n="prc_h2">Paquetes de precios claros, por escrito</h2>
+          <p data-i18n="prc_intro">Crédito personal, crédito comercial y business funding. Pagas después del trabajo realizado, con contrato escrito y 3 días hábiles para cancelar sin costo.</p>
+        </div>
+        <h3 class="price-sub" data-i18n="prc_pers_h">Crédito personal</h3>
+        <p style="color:var(--muted);margin:-8px 0 20px;" data-i18n="prc_pers_sub">Elige según la complejidad de tu caso. La cuota de primer trabajo se cobra solo después de la auditoría y la primera ronda de disputas, pasado el plazo de cancelación de 3 días hábiles. Duración típica estimada: 4 a 6 meses.</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Esencial</h3>
+            <p class="price-tag" data-i18n="prc_es_tag">Para casos simples, con pocos items por revisar.</p>
+            <div class="price-amount">$79<span data-i18n="prc_permo">/mes</span></div>
+            <p class="price-setup" data-i18n="prc_es_setup">+ $79 de primer trabajo</p>
+            <ul>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i1">Análisis de los 3 burós</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i2">Rondas de disputas cada 35–45 días (información inexacta, incompleta o no verificable)</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i3">Revisión de inquiries</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i4">Reporte mensual de avance</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i5">Educación básica de crédito</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_es_i6">Cancela cuando quieras</span></li>
+            </ul>
+            <a class="btn btn-navy" href="https://calendar.app.google/J17VFajBB3TRfYVR6" target="_blank" rel="noopener" data-i18n="prc_cta">Agendar consulta gratis</a>
+          </article>
+          <article class="price-card rec">
+            <div class="price-badge" data-i18n="prc_rec_badge">RECOMENDADO · MÁS ELEGIDO</div>
+            <h3>Avanzado</h3>
+            <p class="price-tag" data-i18n="prc_av_tag">Para la mayoría de los casos.</p>
+            <div class="price-amount">$109<span data-i18n="prc_permo">/mes</span></div>
+            <p class="price-setup" data-i18n="prc_av_setup">+ $109 de primer trabajo</p>
+            <ul>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_av_i1">Todo lo de Esencial</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_av_i2">Disputas directas a furnishers / acreedores</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_av_i3">Cartas goodwill y validación de deudas según el caso</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_av_i4">Plan de utilización y de construcción de crédito</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_av_i5">Llamada de revisión 1 a 1 mensual</span></li>
+            </ul>
+            <a class="btn btn-gold" href="https://calendar.app.google/J17VFajBB3TRfYVR6" target="_blank" rel="noopener" data-i18n="prc_cta">Agendar consulta gratis</a>
+          </article>
+          <article class="price-card">
+            <h3>Premium</h3>
+            <p class="price-tag" data-i18n="prc_pr_tag">Para casos complejos o con una meta cercana.</p>
+            <div class="price-amount">$149<span data-i18n="prc_permo">/mes</span></div>
+            <p class="price-setup" data-i18n="prc_pr_setup">+ $149 de primer trabajo</p>
+            <ul>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_pr_i1">Todo lo de Avanzado</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_pr_i2">Atención prioritaria</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_pr_i3">Revisión quincenal</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_pr_i4">Plan personalizado para meta concreta (auto, renta o hipoteca)</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_pr_i5">Opción pareja: segundo integrante del hogar por +$70/mes</span></li>
+            </ul>
+            <a class="btn btn-navy" href="https://calendar.app.google/J17VFajBB3TRfYVR6" target="_blank" rel="noopener" data-i18n="prc_cta">Agendar consulta gratis</a>
+          </article>
+        </div>
+        <p class="price-note" data-i18n="prc_mon_note">El monitoreo de crédito va a través de nuestro plan de suscripción de monitoreo, para seguir las respuestas ronda a ronda.</p>
+        <h3 class="price-sub" data-i18n="prc_biz_h">Crédito comercial</h3>
+        <p style="color:var(--muted);margin:-8px 0 20px;" data-i18n="prc_biz_sub">Se trabaja por etapas verificables. Sin promesa de aprobación de proveedores ni de funding.</p>
+        <div class="price-grid two">
+          <article class="price-card">
+            <h3>Fundación Comercial</h3>
+            <p class="price-tag" data-i18n="prc_fun_tag">90 días · 3 etapas verificables</p>
+            <div class="price-amount">$797</div>
+            <p class="price-setup" data-i18n="prc_fun_setup">Pagado en 3 hitos después de completar cada etapa: $267 / $265 / $265</p>
+            <ul>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_fun_i1">Etapa 1 — Fundability: revisión de entidad en Sunbiz, EIN, dirección, teléfono, email y web del negocio</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_fun_i2">Etapa 2 — Perfiles: DUNS / Dun & Bradstreet, Experian Business y Equifax Business</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_fun_i3">Etapa 3 — Proveedores: guía para 5 cuentas Net 30 que reportan, setup de monitoreo y chequeos día 30 / 60 / 90</span></li>
+            </ul>
+            <a class="btn btn-navy" href="https://calendar.app.google/J17VFajBB3TRfYVR6" target="_blank" rel="noopener" data-i18n="prc_cta">Agendar consulta gratis</a>
+          </article>
+          <article class="price-card">
+            <h3>Crecimiento Comercial</h3>
+            <p class="price-tag" data-i18n="prc_cre_tag">Para negocios que ya tienen la fundación hecha.</p>
+            <div class="price-amount">$149<span data-i18n="prc_permo">/mes</span></div>
+            <p class="price-setup" data-i18n="prc_cre_setup">Pago tras cada mes de trabajo. Sin compromiso de permanencia.</p>
+            <ul>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_cre_i1">Nuevos niveles de proveedores</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_cre_i2">Guía para tarjetas store, fleet y comerciales</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_cre_i3">Revisión trimestral de fundability</span></li>
+              <li><svg class="check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="prc_cre_i4">Preparación para funding</span></li>
+            </ul>
+            <a class="btn btn-navy" href="https://calendar.app.google/J17VFajBB3TRfYVR6" target="_blank" rel="noopener" data-i18n="prc_cta">Agendar consulta gratis</a>
+          </article>
+        </div>
+        <div class="price-fund">
+          <h3 data-i18n="prc_fund_h">Business funding</h3>
+          <div class="price-amount">$0</div>
+          <p data-i18n="prc_fund_p">Consulta y referido sin costo directo para el cliente. La comisión la paga el financista aliado, no el cliente. Sujeto a aprobación del financista y a las leyes federales, estatales y del condado. Zavarse Parejo Consulting Inc no es el financista y no promete aprobación ni monto.</p>
+        </div>
+        <p class="price-note" data-i18n="prc_fine">* En crédito personal y en Crecimiento Comercial puedes cancelar cuando quieras. Fundación Comercial se paga por hitos completados. No garantizamos eliminar cuentas, subir un puntaje específico ni lograr una aprobación. Los resultados varían.</p>
       </div>
     </section>
 
@@ -877,6 +1003,54 @@
           fund_res_i3: "No upfront fees for managing your application",
           fund_res_btn: "Start your application",
           fund_res_disc: "All approvals and amounts are subject to funder approval and to all applicable federal, state, and county laws. Disclosure: Zavarse Parejo Consulting Inc may receive compensation from the partner funder if your application is approved, at no extra cost to you.",
+          nav_pricing: "Pricing",
+          prc_kicker: "Pricing",
+          prc_h2: "Clear pricing packages, in writing",
+          prc_intro: "Personal credit, business credit and business funding. You pay after the work is done, with a written contract and 3 business days to cancel at no cost.",
+          prc_pers_h: "Personal credit",
+          prc_pers_sub: "Choose by the complexity of your case. The first-work fee is charged only after the audit and the first round of disputes, once the 3-business-day cancellation period has passed. Typical estimated duration: 4 to 6 months.",
+          prc_es_tag: "For simple cases, with few items to review.",
+          prc_permo: "/mo",
+          prc_es_setup: "+ $79 first-work fee",
+          prc_es_i1: "3-bureau analysis",
+          prc_es_i2: "Dispute rounds every 35-45 days (inaccurate, incomplete or unverifiable information)",
+          prc_es_i3: "Inquiry review",
+          prc_es_i4: "Monthly progress report",
+          prc_es_i5: "Basic credit education",
+          prc_es_i6: "Cancel anytime",
+          prc_rec_badge: "RECOMMENDED - MOST CHOSEN",
+          prc_av_tag: "For most cases.",
+          prc_av_setup: "+ $109 first-work fee",
+          prc_av_i1: "Everything in Esencial",
+          prc_av_i2: "Direct disputes to furnishers / creditors",
+          prc_av_i3: "Goodwill letters and debt validation as applicable",
+          prc_av_i4: "Utilization and credit-building plan",
+          prc_av_i5: "Monthly 1-on-1 review call",
+          prc_pr_tag: "For complex cases or a near-term goal.",
+          prc_pr_setup: "+ $149 first-work fee",
+          prc_pr_i1: "Everything in Avanzado",
+          prc_pr_i2: "Priority support",
+          prc_pr_i3: "Biweekly review",
+          prc_pr_i4: "Personalized plan for a specific goal (car, rental or mortgage)",
+          prc_pr_i5: "Partner option: second household member for +$70/mo",
+          prc_cta: "Schedule a free consultation",
+          prc_mon_note: "Credit monitoring goes through our monitoring subscription plan, so we can follow responses round by round.",
+          prc_biz_h: "Business credit",
+          prc_biz_sub: "Built in verifiable stages. No promise of vendor or funding approval.",
+          prc_fun_tag: "90 days - 3 verifiable stages",
+          prc_fun_setup: "Paid in 3 milestones after each stage is completed: $267 / $265 / $265",
+          prc_fun_i1: "Stage 1 - Fundability: Sunbiz entity review, EIN, address, phone, email and business website",
+          prc_fun_i2: "Stage 2 - Profiles: DUNS / Dun and Bradstreet, Experian Business and Equifax Business",
+          prc_fun_i3: "Stage 3 - Vendors: guide for 5 reporting Net 30 accounts, monitoring setup and day 30 / 60 / 90 check-ins",
+          prc_cre_tag: "For businesses that already built the foundation.",
+          prc_cre_setup: "Paid after each month of work. No long-term commitment.",
+          prc_cre_i1: "New vendor tiers",
+          prc_cre_i2: "Guide to store, fleet and business cards",
+          prc_cre_i3: "Quarterly fundability review",
+          prc_cre_i4: "Funding preparation",
+          prc_fund_h: "Business funding",
+          prc_fund_p: "Consultation and referral at no direct cost to the client. The commission is paid by the allied funder, not the client. Subject to funder approval and all federal, state and county laws. Zavarse Parejo Consulting Inc is not the funder and does not promise approval or an amount.",
+          prc_fine: "* With personal credit and Business Growth you can cancel anytime. Business Foundation is paid by completed milestones. We do not guarantee removing accounts, raising a specific score or securing an approval. Results vary.",
           tb1_h: "Nothing due at signing",
           tb1_p: "You pay nothing at signing or before we start working on your case. When and how much you pay is in your written contract before we begin.",
           tb2_h: "Written contract",
